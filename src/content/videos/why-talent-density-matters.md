@@ -19,7 +19,7 @@ The video draws on two kinds of evidence. The first is research on star performe
 - Founders at Amazon, Netflix and Pixar treated hiring and retention as the core of their culture, with explicit tests such as Amazon's Bar Raisers and Netflix's keeper test.
 - Density compounds: good people attract and develop other good people.
 - How you build it depends on the stage of the organisation, from the first hires to a large institution.
-- Forced ranking is a cautionary example. Microsoft dropped it after it hurt collaboration.
+- Forced ranking is a cautionary example. Microsoft dropped it in 2013.
 
 ## Chapters
 
