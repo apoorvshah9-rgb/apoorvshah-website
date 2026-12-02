@@ -537,3 +537,136 @@ footer {
   .post-header h1 { font-size: 1.375rem; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
 }
+
+/* ── Videos ───────────────────────────────────────── */
+.video-series {
+  margin-bottom: 2.75rem;
+}
+
+.video-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.video-list li {
+  border-top: 1px solid var(--border);
+}
+
+.video-list li:first-child {
+  border-top: none;
+}
+
+.video-card {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 0;
+  color: var(--text);
+  text-decoration: none;
+  align-items: flex-start;
+}
+
+.video-card img {
+  flex: 0 0 160px;
+  width: 160px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--pastel);
+}
+
+.video-card .post-title {
+  font-weight: 600;
+  color: var(--blue);
+  margin: 0.15rem 0 0.25rem;
+}
+
+.video-card:hover .post-title {
+  color: var(--green);
+}
+
+.video-card .post-meta,
+.video-card .post-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.video-shorts {
+  margin-top: 0.5rem;
+  padding: 0.85rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.video-shorts-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 0 0 0.4rem;
+}
+
+.video-shorts ul,
+.video-more ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.8;
+}
+
+.video-series-tag {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--green);
+  margin: 0 0 0.4rem;
+}
+
+.video-embed {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.video-embed-short {
+  aspect-ratio: 9 / 16;
+  max-width: 340px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-watch-link {
+  font-size: 0.875rem;
+  margin: 0 0 2rem;
+}
+
+.video-related {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.video-more {
+  margin-top: 2rem;
+}
+
+@media (max-width: 560px) {
+  .video-card img {
+    flex-basis: 112px;
+    width: 112px;
+    height: 63px;
+  }
+}

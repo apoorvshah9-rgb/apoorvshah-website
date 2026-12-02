@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  getVideos, CHANNEL_URL, CHANNEL_NAME,
+  formatDuration, isoDuration, formatDate, thumbnail, watchUrl,
+} from '../../lib/videos';
+
+export async function getStaticPaths() {
+  const videos = await getVideos();
+  return videos.map((video) => ({
+    params: { slug: video.slug },
+    props: { video, all: videos },
+  }));
+}
+
+const { video, all } = Astro.props;
+const { Content } = await video.render();
+const d = video.data;
+const pageUrl = new URL(`/videos/${video.slug}/`, Astro.site).toString();
+const thumb = thumbnail(d.youtubeId);
+const isShort = d.format === 'Short';
+
+const related = d.related ? all.find((v) => v.slug === d.related) : undefined;
+const shortsFromThis = all.filter((v) => v.data.related === video.slug);
+const moreInSeries = all
+  .filter((v) => v.data.series === d.series && v.slug !== video.slug && v.data.format === 'Video')
+  .slice(0, 4);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: d.title,
+  description: d.description,
+  thumbnailUrl: [thumb],
+  uploadDate: d.date.toISOString().slice(0, 10),
+  duration: isoDuration(d.duration),
+  embedUrl: `https://www.youtube.com/embed/${d.youtubeId}`,
+  contentUrl: watchUrl(video),
+  url: pageUrl,
+  inLanguage: 'en',
+  isPartOf: { '@type': 'CreativeWorkSeries', name: d.series },
+  author: { '@type': 'Person', name: 'Apoorv Shah', url: 'https://www.apoorvshah.com/' },
+  publisher: { '@type': 'Organization', name: CHANNEL_NAME, url: CHANNEL_URL },
+};
+---
+
+<BaseLayout title={d.title} description={d.description} activeNav="videos" image={thumb} type="video.other">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <div class="container">
+    <article>
+      <header class="post-header">
+        <p class="video-series-tag">{d.series}{isShort ? ' · Short' : ''}</p>
+        <h1>{d.title}</h1>
+        <div class="post-date">
+          <time datetime={d.date.toISOString()}>{formatDate(d.date, 'long')}</time>
+          {d.duration && <> · {formatDuration(d.duration)}</>}
+        </div>
+      </header>
+
+      <div class={isShort ? 'video-embed video-embed-short' : 'video-embed'}>
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${d.youtubeId}?rel=0`}
+          title={d.title}
+          loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="video-watch-link">
+        <a href={watchUrl(video)} target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+      </p>
+
+      <div class="post-content">
+        <h2>Summary</h2>
+        <Content />
+      </div>
+
+      {related && (
+        <p class="video-related">
+          From the full video: <a href={`/videos/${related.slug}`}>{related.data.title}</a>
+        </p>
+      )}
+
+      {shortsFromThis.length > 0 && (
+        <div class="video-more">
+          <p class="home-section-title">Shorts from this video</p>
+          <ul>
+            {shortsFromThis.map((v) => <li><a href={`/videos/${v.slug}`}>{v.data.title}</a></li>)}
+          </ul>
+        </div>
+      )}
+
+      {moreInSeries.length > 0 && (
+        <div class="video-more">
+          <p class="home-section-title">More from {d.series}</p>
+          <ul>
+            {moreInSeries.map((v) => <li><a href={`/videos/${v.slug}`}>{v.data.title}</a></li>)}
+          </ul>
+        </div>
+      )}
+
+      <a href="/videos" class="back-link">← Back to Videos</a>
+    </article>
+  </div>
+</BaseLayout>

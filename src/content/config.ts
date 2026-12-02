@@ -21,4 +21,19 @@ const links = defineCollection({
   }),
 });
 
-export const collections = { blog, links };
+const videos = defineCollection({
+  type: 'content',
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    youtubeId: z.string(),
+    series: z.string(),
+    format: z.enum(['Video', 'Short']).default('Video'),
+    duration: z.coerce.number().optional(),
+    description: z.string(),
+    related: z.string().optional(),
+    draft: z.boolean().optional().default(false),
+  }),
+});
+
+export const collections = { blog, links, videos };

@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import site from '../../data/site.json';
+import {
+  getVideos, SERIES_ORDER, CHANNEL_URL, CHANNEL_NAME,
+  formatDuration, formatDate, thumbnail,
+} from '../../lib/videos';
+
+const videos = await getVideos();
+
+const seriesNames = [...new Set(videos.map((v) => v.data.series))].sort((a, b) => {
+  const ia = SERIES_ORDER.indexOf(a), ib = SERIES_ORDER.indexOf(b);
+  return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+});
+
+const bySeries = seriesNames.map((name) => ({
+  name,
+  full: videos.filter((v) => v.data.series === name && v.data.format === 'Video'),
+  shorts: videos.filter((v) => v.data.series === name && v.data.format === 'Short'),
+}));
+---
+
+<BaseLayout
+  title="Videos"
+  description={`Videos by Apoorv Shah from the ${CHANNEL_NAME} YouTube channel, each with a written summary: weekly India news, India's schooling, research papers explained, and people management.`}
+  activeNav="videos"
+>
+  <div class="container">
+
+    <div class="page-header">
+      <h1>Videos</h1>
+      <p>
+        {site.videosIntro} From my YouTube channel,
+        <a href={CHANNEL_URL} target="_blank" rel="noopener noreferrer">{CHANNEL_NAME}</a>.
+      </p>
+    </div>
+
+    {bySeries.map((s) => (
+      <section class="video-series">
+        <p class="home-section-title">{s.name}</p>
+        <ul class="video-list">
+          {s.full.map((v) => (
+            <li>
+              <a href={`/videos/${v.slug}`} class="video-card">
+                <img src={thumbnail(v.data.youtubeId)} alt="" loading="lazy" width="160" height="90" />
+                <div>
+                  <div class="post-meta">{formatDate(v.data.date)} · {formatDuration(v.data.duration)}</div>
+                  <div class="post-title">{v.data.title}</div>
+                  <div class="post-desc">{v.data.description}</div>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+        {s.shorts.length > 0 && (
+          <div class="video-shorts">
+            <p class="video-shorts-label">Shorts</p>
+            <ul>
+              {s.shorts.map((v) => (
+                <li><a href={`/videos/${v.slug}`}>{v.data.title}</a></li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </section>
+    ))}
+
+    {videos.length === 0 && (
+      <p style="color: var(--muted);">No videos yet. Check back soon.</p>
+    )}
+
+  </div>
+</BaseLayout>

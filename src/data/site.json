@@ -2,10 +2,17 @@
   "siteName": "Apoorv Shah",
   "siteDescription": "Personal website of Apoorv Shah. Essays on education, policy, India, technology, economics, and people management.",
   "writingIntro": "Essays and opinion pieces. Roughly once a fortnight.",
+  "videosIntro": "Short explainers on India's schooling, research papers and the week's news, each with a written summary.",
   "linksIntro": "A curated collection, updated weekly.",
   "footerNote": "Views personal.",
   "socialLinks": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/apoorvshah9/" },
-    { "label": "X", "url": "https://x.com/apoorv3E" }
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/apoorvshah9/"
+    },
+    {
+      "label": "X",
+      "url": "https://x.com/apoorv3E"
+    }
   ]
 }

@@ -42,6 +42,62 @@ content:
         label: Essay
         type: rich-text
 
+  - name: videos
+    label: Videos
+    type: collection
+    path: src/content/videos
+    filename: "{primary}.md"
+    view:
+      fields: [title, series, format, date]
+      primary: title
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: date
+        label: Date published
+        type: date
+        required: true
+      - name: youtubeId
+        label: YouTube video ID
+        description: "The part after watch?v= or /shorts/ in the YouTube link. Example: for youtube.com/watch?v=nOEmxZVflGc, enter nOEmxZVflGc"
+        type: string
+        required: true
+      - name: series
+        label: Series
+        description: "Use an existing name to group it: Dear Constituent, Nobody's Fault, Everyone's Problem, Paper Explained, Ground Up. A new name creates a new group."
+        type: string
+        required: true
+      - name: format
+        label: Format
+        type: select
+        default: Video
+        options:
+          values: [Video, Short]
+      - name: duration
+        label: Length in seconds (optional)
+        type: number
+      - name: description
+        label: One-line summary
+        description: Shows in the video list, Google results and link previews.
+        type: text
+        required: true
+      - name: related
+        label: For Shorts, the page name of the full video (optional)
+        description: "Example: dear-constituent-2026-11-29"
+        type: string
+      - name: draft
+        label: Draft (hide from site)
+        type: boolean
+        default: false
+      - name: body
+        label: Written summary
+        type: rich-text
+
   - name: links
     label: Links
     type: collection
@@ -156,6 +212,9 @@ content:
       - name: writingIntro
         label: Writing page intro
         type: string
+      - name: videosIntro
+        label: Videos page intro
+        type: text
       - name: linksIntro
         label: Links page intro
         type: string

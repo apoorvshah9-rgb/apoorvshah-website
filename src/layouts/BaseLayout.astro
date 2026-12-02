@@ -5,13 +5,17 @@ import site from '../data/site.json';
 interface Props {
   title: string;
   description?: string;
-  activeNav?: 'writing' | 'links' | 'bio';
+  activeNav?: 'writing' | 'videos' | 'links' | 'bio';
+  image?: string;
+  type?: string;
 }
 
 const {
   title,
   description = site.siteDescription,
   activeNav,
+  image,
+  type = 'website',
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -29,10 +33,14 @@ const fullTitle = title === site.siteName ? title : `${title} — ${site.siteNam
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonicalURL} />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:type" content={type} />
+  {image && <meta property="og:image" content={image} />}
+  <meta name="twitter:card" content={image ? "summary_large_image" : "summary"} />
   <meta name="twitter:creator" content="@apoorv3E" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+  <slot name="head" />
 </head>
 <body>
   <header>
@@ -40,6 +48,7 @@ const fullTitle = title === site.siteName ? title : `${title} — ${site.siteNam
       <a href="/" class="nav-logo">{site.siteName}</a>
       <div class="nav-links">
         <a href="/writing" class={activeNav === 'writing' ? 'active' : ''}>Writing</a>
+        <a href="/videos" class={activeNav === 'videos' ? 'active' : ''}>Videos</a>
         <a href="/links" class={activeNav === 'links' ? 'active' : ''}>Links</a>
         <a href="/bio" class={activeNav === 'bio' ? 'active' : ''}>Bio</a>
       </div>
